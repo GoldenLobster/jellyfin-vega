@@ -1,0 +1,21 @@
+{
+  "needs": [
+    "/com.amazon.kepler.keplerscript_2@IKeplerScript_0",
+    "/com.amazon.kepler.webview_3@IWebview_3"
+  ],
+  "wants": [],
+  "privileges": [],
+  "keplerModuleMap": {
+    "@amazon-devices/react-native-kepler": {
+      "2.0.0": "/com.amazon.kepler.keplerscript_2@IKeplerScript_0",
+      "2.0.1756402533": "/com.amazon.kepler.keplerscript_2@IKeplerScript_0",
+      "2.0.1758654000": "/com.amazon.kepler.keplerscript_2@IKeplerScript_0",
+      "2.0.1758683737": "/com.amazon.kepler.keplerscript_2@IKeplerScript_0"
+    },
+    "@amazon-devices/webview": {
+      "3.3.0": "/com.amazon.kepler.webview_3@IWebview_3",
+      "3.3.1767254400": "/com.amazon.kepler.webview_3@IWebview_3",
+      "3.3.1769932800": "/com.amazon.kepler.webview_3@IWebview_3"
+    }
+  }
+}

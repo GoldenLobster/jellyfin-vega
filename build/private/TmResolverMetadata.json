@@ -1,0 +1,31 @@
+{
+  "@amazon-devices/webview": {
+    "name": "@amazon-devices/webview",
+    "path": "/home/andrew/Documents/jellyfinvega/KeplerProject/node_modules/@amazon-devices/webview",
+    "autolink": {
+      "AmazonWebViewLib": {
+        "components": [
+          "AmazonWebViewComponent"
+        ],
+        "provider": "system"
+      }
+    },
+    "manifest": {
+      "schema": 1,
+      "fileSets": {
+        "native": [
+          {
+            "arch": "armv7",
+            "variant": "release",
+            "directoryPath": "armv7-release"
+          },
+          {
+            "arch": "aarch64",
+            "variant": "release",
+            "directoryPath": "aarch64-release"
+          }
+        ]
+      }
+    }
+  }
+}

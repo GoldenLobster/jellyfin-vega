@@ -1,0 +1,1 @@
+[{"buildType":"Debug","keplerTargetGroup":{"targetConfigEntrySet":[{"os":"vega","architecture":"x86_64"}],"keplerTarget":{"architecture":"x86_64","os":"vega"}},"buildVersion":"","buildNumber":"","fosBuildVersion":"","includeJsBundle":true,"cmakeFlags":[null],"checkManifest":true}]
