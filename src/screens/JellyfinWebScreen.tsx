@@ -14,7 +14,6 @@ type JellyfinWebScreenProps = {
 export const JellyfinWebScreen = ({session, injectedJavaScript, onOpenSettings}: JellyfinWebScreenProps) => {
   const webRef = useRef<any>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [isLoaded, setIsLoaded] = useState(false);
 
   const injectScript = () => {
     if (!injectedJavaScript || !webRef.current) {
@@ -25,11 +24,8 @@ export const JellyfinWebScreen = ({session, injectedJavaScript, onOpenSettings}:
   };
 
   const handleRetry = () => {
-    setIsLoaded(false);
     setErrorMessage(null);
   };
-
-  const subtitle = isLoaded ? session.serverUrl : 'Loading Jellyfin Web...';
 
   if (errorMessage) {
     return (
@@ -48,16 +44,6 @@ export const JellyfinWebScreen = ({session, injectedJavaScript, onOpenSettings}:
 
   return (
     <View style={styles.container}>
-      <View style={styles.toolbar}>
-        <View style={styles.toolbarTextBlock}>
-          <Text style={styles.toolbarTitle}>{session.serverName ?? 'Jellyfin'}</Text>
-          <Text style={styles.toolbarSubtitle}>{subtitle}</Text>
-        </View>
-        <View style={styles.toolbarActions}>
-          <PrimaryButton label="Settings" onPress={onOpenSettings} hasTVPreferredFocus />
-          <PrimaryButton label="Reload" onPress={handleRetry} style={styles.secondaryButton} />
-        </View>
-      </View>
       <WebView
         ref={webRef}
         source={{uri: session.serverUrl}}
@@ -70,7 +56,6 @@ export const JellyfinWebScreen = ({session, injectedJavaScript, onOpenSettings}:
         thirdPartyCookiesEnabled
         allowsDefaultMediaControl
         onLoad={() => {
-          setIsLoaded(true);
           injectScript();
         }}
         onError={event => {
@@ -96,32 +81,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#0a1018',
-  },
-  toolbar: {
-    minHeight: 92,
-    paddingHorizontal: 36,
-    paddingVertical: 16,
-    backgroundColor: '#0d1622',
-    borderBottomWidth: 1,
-    borderBottomColor: '#223243',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  toolbarTextBlock: {
-    flex: 1,
-  },
-  toolbarTitle: {
-    color: '#f5f7fa',
-    fontSize: 22,
-    fontWeight: '800',
-  },
-  toolbarSubtitle: {
-    color: '#a3b0be',
-    fontSize: 15,
-  },
-  toolbarActions: {
-    flexDirection: 'row',
   },
   webView: {
     flex: 1,
